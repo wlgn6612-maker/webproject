@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노이즈 캔슬링 헤드폰 | 상품 소개</title>
+
+    <style>
+        :root {
+            --ink: #292c30;
+            --muted: #747a80;
+            --accent: #555b62;
+            --soft: #f3f7f3;
+            --line: #f1f2f3;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background: #fff;
+            line-height: 1.75;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            padding: 32px 0 24px;
+            text-align: center;
+            background: #f7faf7;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: .23em;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 7px 0 5px;
+            font-size: clamp(30px, 5vw, 46px);
+            letter-spacing: -.05em;
+        }
+
+        header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, .97);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 3px 15px #163f2410;
+        }
+
+        nav .wrap {
+            display: flex;
+            justify-content: center;
+            gap: clamp(5px, 3vw, 36px);
+        }
+
+        nav a {
+            padding: 17px 10px;
+            font-size: 14px;
+            font-weight: 700;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: var(--accent);
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(110deg, #edf4ec, #faf8f0);
+            padding: 65px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero h2 {
+            font-size: clamp(32px, 4.5vw, 54px);
+            letter-spacing: -.06em;
+            line-height: 1.3;
+            margin: 12px 0 22px;
+        }
+
+        .hero p {
+            color: #61736a;
+            max-width: 450px;
+        }
+
+        .pill {
+            display: inline-block;
+            background: #e0ece2;
+            color: #356a55;
+            border-radius: 30px;
+            padding: 6px 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero-picture {
+            height: auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 38px #254a3322;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            background: var(--accent);
+            color: #fff;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #20533f;
+        }
+
+        /* COMMON SECTION */
+        section.content {
+            padding: 82px 0;
+        }
+
+        section.alt {
+            background: #f7faf7;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-head h2 {
+            margin: 7px 0;
+            font-size: clamp(25px, 4vw, 34px);
+            letter-spacing: -.04em;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* PRODUCT FEATURES */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 29px 23px;
+        }
+
+        .feature .symbol {
+            font-size: 29px;
+        }
+
+        .feature h3 {
+            margin: 10px 0 7px;
+            font-size: 19px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* PRODUCT GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .gallery figure {
+            margin: 0;
+            border-radius: 17px;
+            overflow: visible;
+            background: #fff;
+            border: 1px solid var(--line);
+        }
+
+        .gallery img {
+            width: 100%;
+    	    height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        figcaption {
+            padding: 13px 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PRODUCT VIDEO */
+        .video-box {
+            max-width: 850px;
+            margin: auto;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #193b31;
+            box-shadow: 0 12px 32px #234b3422;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #193b31;
+        }
+
+        .video-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        /* PRODUCT DETAILS */
+        .details {
+            max-width: 850px;
+            margin: auto;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .details th,
+        .details td {
+            padding: 19px 22px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .details tr:last-child th,
+        .details tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .details th {
+            background: #f5f9f5;
+            width: 30%;
+        }
+
+        .details td {
+            color: #53665d;
+        }
+
+        .closing {
+            text-align: center;
+            padding: 30px 0 0;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 34px 20px;
+            text-align: center;
+            background: #213c31;
+            color: #d4e3d9;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 700px) {
+            .wrap {
+                width: min(100% - 28px, 1100px);
+            }
+
+            nav .wrap {
+                gap: 0;
+                justify-content: space-between;
+            }
+
+            nav a {
+                font-size: 12px;
+                padding: 14px 4px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero-picture {
+                height: 320px;
+            }
+
+            section.content {
+                padding: 58px 0;
+            }
+
+            .features,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 260px;
+            }
+
+            .details th,
+            .details td {
+                padding: 14px 12px;
+                font-size: 13px;
+            }
+        }
+
+        /* REDUCED MOTION */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ① 웹페이지 제목 -->
+    <header id="top">
+        <div class="wrap">
+            <div class="eyebrow">SOPY</div>
+
+            <h1>노이즈 캔슬링 헤드폰</h1>
+
+            <p>언제 어디서나 나만의 사운드를 즐기는 순간</p>
+        </div>
+    </header>
+
+
+    <!-- ② 메뉴 -->
+    <nav aria-label="상품 소개 메뉴">
+        <div class="wrap">
+            <a href="#intro">상품 소개</a>
+            <a href="#images">상품 이미지</a>
+            <a href="#video">상품 소개 동영상</a>
+            <a href="#detail">상품 상세페이지</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <div class="wrap hero-grid">
+
+                <div>
+                    <span class="pill">NEW · NOISE CANCELLING</span>
+
+                    <h2>
+                        일상의 소음을 줄이고,<br>
+                        나만의 사운드에 집중하다.
+                    </h2>
+
+                    <p>
+                        차원이 다른 소음 차단과 선명한 음질,
+                        편안한 착용감까지.
+                        노이즈 캔슬링 헤드폰과 함께
+                        언제 어디서나 나만의 사운드를 즐겨보세요.
+                    </p>
+
+                    <a class="btn" href="#intro">
+                        상품 자세히 보기
+                    </a>
+                </div>
+
+                <!-- 메인 상품 이미지 -->
+                <div class="hero-picture">
+                    <img src="product.jpg" alt="노이즈 캔슬링 헤드폰 상품 이미지">
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ③ 상품 소개 -->
+        <section id="intro" class="content">
+            <div class="wrap">
+
+                <div class="section-head">
+                    <div class="eyebrow">01 · INTRODUCTION</div>
+                    <h2>상품 소개</h2>
+                    <p>더 깊은 몰입을 위한 디테일</p>
+                </div>
+
+                <div class="features">
+
+                    <article class="feature">
+                        <div class="symbol">🎧</div>
+                        <h3>강력한 노이즈 캔슬링</h3>
+                        <p>
+                            차원이 다른 소음 차단으로 주변 소음을 줄이고
+                            음악에 더욱 깊이 몰입할 수 있습니다.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="symbol">🔋</div>
+                        <h3>오래가는 배터리</h3>
+                        <p>
+                            최대 35시간 재생으로 잦은 충전 걱정 없이
+                            오랫동안 음악을 즐길 수 있습니다.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="symbol">✨</div>
+                        <h3>편안한 착용감</h3>
+                        <p>
+                            부드러운 이어패드와 푹신한 헤어밴드,
+                            가벼운 무게로 장시간 착용에도
+                            편안함을 제공합니다.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ④ 상품 이미지 -->
+        <section id="images" class="content alt">
+            <div class="wrap">
+
+                <div class="section-head">
+                    <div class="eyebrow">02 · GALLERY</div>
+                    <h2>상품 이미지</h2>
+                    <p>언제 어디서나 몰입 가능한 노이즈 캔슬링 헤드폰</p>
+                </div>
+
+                <div class="gallery">
+
+                    <figure>
+                        <img src="페이지.jpg" alt="노이즈 캔슬링 헤드폰 상품 이미지">
+                        <figcaption>01. 메인 상품 이미지</figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ⑤ 상품 소개 동영상 -->
+        <section id="video" class="content">
+            <div class="wrap">
+
+                <div class="section-head">
+                    <div class="eyebrow">03 · VIDEO</div>
+                    <h2>상품 소개 동영상</h2>
+                    <p>영상으로 더 생생하게 만나보세요</p>
+                </div>
+
+                <div class="video-box">
+                    <iframe
+                        width="100%"
+                        height="450"
+                        src="https://www.youtube.com/embed/3QsTFbvc_0A"
+                        title="헤드폰 상품 소개 영상"
+                        frameborder="0"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ⑥ 상품 상세정보 -->
+        <section id="detail" class="content alt">
+            <div class="wrap">
+
+                <div class="section-head">
+                    <div class="eyebrow">04 · PRODUCT DETAILS</div>
+                    <h2>상품 상세페이지</h2>
+                    <p>구매 전 알아두면 좋은 상품 정보</p>
+                </div>
+
+                <div class="details">
+                    <table>
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">상품명</th>
+                                <td>SOPY 노이즈 캔슬링 헤드폰</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">가격</th>
+                                <td>139,000원</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">중량</th>
+                                <td>200g</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">색상</th>
+                                <td>화이트 · 블랙 · 핑크 · 블루</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">특징</th>
+                                <td>강력한 소음 차단과 편안한 사운드 경험.</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">사용 시 주의</th>
+                                <td>
+                                    제품을 임의로 분해하거나
+                                    강한 충격 및 습기에 노출하지 마세요.
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="closing">
+                    <a class="btn" href="#top">
+                        맨 위로 이동 ↑
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 SOPY · 소프트웨어융합콘텐츠제작 20250371 김지후
+    </footer>
+
+</body>
+</html>
